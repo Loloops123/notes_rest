@@ -2,8 +2,15 @@ import mongoose from 'mongoose'
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI)
-    console.log('База данных успешно подключена!')
+    const mongoURI = process.env.NODE_ENV === 'test'
+      ? process.env.MONGO_URI_TEST
+      : process.env.MONGO_URI
+    
+    await mongoose.connect(mongoURI)
+    
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('База данных успешно подключена!')
+    }
   } catch (err) {
     console.error('Ошибка подключения к базе данных:', err)
     // Выход из процесса с ошибкой

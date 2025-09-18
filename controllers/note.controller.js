@@ -6,7 +6,7 @@ const createNoteSchema = Joi.object({
   completed: Joi.boolean().required()
 })
 
-export const getAllNotes = async (req, res) => {
+export const getAllNotes = async (req, res, next) => {
   try {
     const allNotes = await Note.find(
       {
@@ -20,7 +20,7 @@ export const getAllNotes = async (req, res) => {
   }
 }
 
-export const getNoteById = async (req, res) => {
+export const getNoteById = async (req, res, next) => {
   try {
     const note = await Note.findOne({
       _id: req.params.id,
@@ -37,7 +37,7 @@ export const getNoteById = async (req, res) => {
   }
 }
 
-export const createNote = async (req, res) => {
+export const createNote = async (req, res, next) => {
   try {
     const { error, value } = createNoteSchema.validate(req.body)
     
@@ -60,7 +60,7 @@ export const createNote = async (req, res) => {
   }
 }
 
-export const updateNote = async (req, res) => {
+export const updateNote = async (req, res, next) => {
   try {
     const updatedNote = await Note.findOneAndUpdate({
         _id: req.params.id,
@@ -82,7 +82,7 @@ export const updateNote = async (req, res) => {
   }
 }
 
-export const deleteNote = async (req, res) => {
+export const deleteNote = async (req, res, next) => {
   try {
     const deletedNote = await Note.findOneAndDelete(
       {

@@ -8,7 +8,7 @@ const createUserSchema = Joi.object({
   password: Joi.string().min(6).required()
 })
 
-export const registerUser = async (req, res) => {
+export const registerUser = async (req, res, next) => {
   try {
     const { error, value } = createUserSchema.validate(req.body)
     
@@ -44,7 +44,7 @@ export const registerUser = async (req, res) => {
   }
 }
 
-export const loginUser = async (req, res) => {
+export const loginUser = async (req, res, next) => {
   try {
     const { username, password } = req.body
     
